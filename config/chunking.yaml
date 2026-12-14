@@ -1,0 +1,34 @@
+run:
+  name: rag_chunking
+  seed: 42
+
+paths:
+  input_jsonl: data/prepared/documents.jsonl
+  output_dir: data/chunks
+
+chunking:
+  strategy: hybrid            # sentence | paragraph | token | hybrid
+  chunk_size: 220
+  chunk_overlap: 40
+  min_chunk_tokens: 30
+  max_chunk_tokens: 280
+  tokenizer_model: text-embedding-3-small
+  embedding_model: text-embedding-3-small
+  respect_section_boundaries: true
+  keep_headings_in_chunk: true
+  use_llama_index_fallback: false
+
+validation:
+  min_tokens: 30
+  max_tokens: 280
+  min_quality_score: 0.65
+  fail_on_empty: true
+  strict_loading: false
+
+tracking:
+  mlflow_enabled: false
+  experiment_name: rag_chunking
+  tracking_uri: null
+
+logging:
+  level: INFO

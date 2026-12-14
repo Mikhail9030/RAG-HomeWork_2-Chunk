@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-prep"
+version = "0.1.0"
+description = "Production-ready RAG chunking pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.6,<3.0",
+  "PyYAML>=6.0",
+  "tiktoken>=0.7",
+]
+
+[project.optional-dependencies]
+orchestration = ["prefect>=2.16"]
+tracking = ["mlflow>=2.12"]
+llama-index = ["llama-index-core>=0.10"]
+all = ["prefect>=2.16", "mlflow>=2.12", "llama-index-core>=0.10"]
+
+[project.scripts]
+rag-prep = "rag_prep.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

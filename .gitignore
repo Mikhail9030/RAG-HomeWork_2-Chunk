@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Сборка и editable-установка (pip install -e .)
+build/
+dist/
+*.egg-info/
+src/*.egg-info/
+.eggs/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Кэш тестов и линтеров
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Секреты и локальные переменные окружения
+.env
+.env.*
+!.env.example
+
+# Оркестрация и трекинг (Prefect / MLflow)
+mlruns/
+mlartifacts/
+mlflow.db
+.prefect/
+
+# Логи и временные файлы
+*.log
+logs/
+
+# IDE и ОС
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Данные ---
+# В продакшене раскомментируйте строки ниже, чтобы не хранить данные в Git.
+# Для сдачи этого ДЗ ссылкой на репозиторий оставьте их закомментированными,
+# чтобы артефакты chunks.json, chunks.jsonl и manifest.json попали в коммит.
+# data/prepared/
+# data/chunks/
