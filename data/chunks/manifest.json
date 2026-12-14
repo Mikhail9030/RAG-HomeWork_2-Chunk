@@ -1,0 +1,77 @@
+{
+  "run_id": "rag_chunking_20261214T155254Z_e40a9b0f",
+  "run_name": "rag_chunking",
+  "seed": 42,
+  "created_at": "2026-12-14T15:52:54.640995+00:00",
+  "validation_passed": true,
+  "counts": {
+    "documents_loaded": 2,
+    "input_total_lines": 2,
+    "input_invalid_lines": 0,
+    "input_skipped_empty": 0,
+    "total_chunks": 4,
+    "empty_chunks_count": 0,
+    "oversized_chunks_count": 0,
+    "undersized_chunks_count": 0,
+    "missing_metadata_count": 0,
+    "lineage_issues_count": 0,
+    "duplicate_id_count": 0,
+    "duplicate_text_count": 0,
+    "low_quality_chunks_count": 0,
+    "avg_tokens": 127.5,
+    "min_tokens": 86,
+    "max_tokens": 217,
+    "p95_tokens": 108,
+    "avg_quality_score": 1.0
+  },
+  "config": {
+    "run": {
+      "name": "rag_chunking",
+      "seed": 42
+    },
+    "paths": {
+      "input_jsonl": "data\\prepared\\documents.jsonl",
+      "output_dir": "data\\chunks"
+    },
+    "chunking": {
+      "strategy": "hybrid",
+      "chunk_size": 220,
+      "chunk_overlap": 40,
+      "min_chunk_tokens": 30,
+      "max_chunk_tokens": 280,
+      "tokenizer_model": "text-embedding-3-small",
+      "embedding_model": "text-embedding-3-small",
+      "respect_section_boundaries": true,
+      "keep_headings_in_chunk": true,
+      "use_llama_index_fallback": false
+    },
+    "validation": {
+      "min_tokens": 30,
+      "max_tokens": 280,
+      "min_quality_score": 0.65,
+      "fail_on_empty": true,
+      "strict_loading": false
+    },
+    "tracking": {
+      "mlflow_enabled": false,
+      "experiment_name": "rag_chunking",
+      "tracking_uri": null
+    },
+    "logging": {
+      "level": "INFO"
+    }
+  },
+  "artifacts": {
+    "chunks_json": "data\\chunks\\chunks.json",
+    "chunks_jsonl": "data\\chunks\\chunks.jsonl",
+    "manifest": "data\\chunks\\manifest.json"
+  },
+  "diagnostics": {
+    "duration_ms": 174.8,
+    "prefect_used": false,
+    "mlflow_run_id": null,
+    "load_errors": [],
+    "issues_count": 0,
+    "issues_sample": []
+  }
+}
